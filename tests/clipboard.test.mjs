@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filename, fromPaste, readClipboard } from "../docs/clipboard.mjs";
+import { filename, fromPaste, readClipboard } from "../src/clipboard.mjs";
 
 function item(formats) {
   return {

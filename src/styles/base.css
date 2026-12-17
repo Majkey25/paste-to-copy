@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  font-size: min(0.157vw, 0.168vh, 1.35px);
+}
+body {
+  --ink: #191a1c;
+  --paper: #f6f6f5;
+  --sans: "Geist Variable", sans-serif;
+  --round: "Manrope Variable", sans-serif;
+  --mono: "Geist Mono Variable", monospace;
+  --grotesk: "Space Grotesk Variable", sans-serif;
+  --fast: cubic-bezier(0.22, 0.9, 0.26, 1);
+  --inout: cubic-bezier(0.74, 0.04, 0.16, 1);
+  --spring: cubic-bezier(0.2, 1.3, 0.32, 1);
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+button,
+textarea {
+  grid-area: 1/1;
+  position: relative;
+  width: var(--w, 448rem);
+  height: var(--h, 260rem);
+  border-radius: var(--r, 0);
+}
+button {
+  --x: 0;
+  --over: 0;
+  --ok: 0;
+  --held: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: inherit;
+  font: 560 36rem/1.1 var(--sans);
+  letter-spacing: -0.052em;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.23s var(--fast),
+    color 0.23s,
+    background-color 0.25s,
+    box-shadow 0.22s;
+}
+body:not([class]) main {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    --over: 1;
+  }
+}
+button:active {
+  --held: 1;
+  transform: scale(0.976);
+  transition-duration: 0.11s;
+}
+button[data-state="download"] {
+  --ok: 1;
+}
+button:focus-visible,
+button:has(+ textarea:focus) {
+  outline: 2px solid var(--focus, var(--ink));
+  outline-offset: 9px;
+}
+.art,
+.art > *,
+#label,
+.done {
+  pointer-events: none;
+  position: absolute;
+}
+.art {
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+}
+.art > *,
+.art::after,
+.art::before,
+#label {
+  transition:
+    transform 0.42s var(--fast),
+    opacity 0.22s,
+    color 0.25s,
+    background-color 0.24s,
+    clip-path 0.4s var(--fast),
+    border-color 0.25s;
+}
+svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+#label {
+  white-space: nowrap;
+  line-height: 1.13;
+}
+.done {
+  width: var(--tick, 56rem);
+  stroke-width: var(--weight, 5);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--confirm, currentColor);
+  opacity: var(--ok);
+  transition: opacity 0.15s;
+  transform: translate(var(--tx, 0), var(--ty, 0));
+}
+.done path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.2s;
+}
+[data-state="download"] .done path {
+  stroke-dashoffset: 0;
+  transition: 0.32s 0.16s var(--fast);
+}
+[data-state="download"] #label {
+  opacity: 0;
+  transform: translateY(12rem);
+}
+[data-state="hint"] #label {
+  inset: auto;
+  text-align: center;
+  font: 550 clamp(16px, 26rem, 34px)/1.2 var(--sans);
+  padding: 12rem 20rem;
+  border-radius: 12rem;
+  background: var(--ink);
+  color: var(--paper);
+  letter-spacing: -0.03em;
+  transform: none;
+}
+textarea {
+  opacity: 0;
+  font: 16px sans-serif;
+  resize: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@media (max-aspect-ratio: 4/5) {
+  html {
+    font-size: min(0.16vw, 0.14vh, 1.45px);
+  }
+  body {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

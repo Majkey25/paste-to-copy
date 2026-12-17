@@ -2,7 +2,7 @@
 
 [Open Paste to Copy](https://majkey25.github.io/paste-to-copy/) and paste to download a file on your device.
 
-Press **Ctrl+V** or **⌘V** anywhere on the page, or tap the tray. If the browser blocks clipboard access, use the shortcut or press and hold the tray and choose **Paste**.
+Press **Ctrl+V** or **⌘V** anywhere on the page, or tap **Paste here**. If the browser blocks clipboard access, use the shortcut or press and hold the target and choose **Paste**.
 
 - Text and links download as UTF-8 `.txt` files. The app never opens pasted URLs.
 - Screenshots download in the format the browser supplies, usually PNG.
@@ -14,10 +14,18 @@ Browser support varies by format and source app. Your browser may ask where to s
 
 The page handles clipboard data locally, only after a paste or a tap. It never uploads the contents, writes them to browser storage, or keeps a history. GitHub Pages serves the static assets. There are no analytics, third-party scripts, accounts, or app-imposed quotas.
 
+## Designs
+
+Each page load picks one of 33 designs. The 15 favorites each get five chances out of 93. The other 18 each get one. The browser draws independently every time, so repeats are possible. The page keeps the same design while you paste.
+
+The artwork reacts to a pointer, a press or a paste. It respects the system preference for reduced motion.
+
 ## Development
 
-Serve `docs/` on localhost with any static server, for example `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. Open <http://127.0.0.1:8000/>. No build step is required.
+Use Node.js 26 and run `npm ci`, then `npm run dev`. Open the local URL with the path `/paste-to-copy/`.
 
-Run `node --test` with Node.js 22 or later. GitHub Pages publishes `docs/` from `main`.
+Run `npm test` and `npm run build` to check the clipboard behavior, verify every selection weight and build the static site. Run `npm run preview` to serve the build locally. GitHub Actions publishes `dist/` to GitHub Pages when `main` changes.
 
-[MIT license](LICENSE)
+The design catalog lives in [designs.mjs](src/designs.mjs). Keep the IDs stable when editing the [selection weights](src/rotation.mjs).
+
+The code and original artwork use the [MIT license](LICENSE). The locally served fonts have [separate licenses](public/licenses).

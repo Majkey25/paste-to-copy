@@ -1,0 +1,24 @@
+{
+  "name": "paste-to-copy",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource-variable/geist-mono": "^5.2.0",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource-variable/newsreader": "^5.2.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "astro": "7.5.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0"
+    }
+  }
+}

@@ -1,20 +1,35 @@
 import { filename, fromPaste, readClipboard } from "./clipboard.mjs";
+import { chooseDesign } from "./rotation.mjs";
 
 const button = document.querySelector("#paste");
 const label = document.querySelector("#label");
 const manual = document.querySelector("#manual");
 const status = document.querySelector("#status");
-const czech = navigator.language.startsWith("cs");
-const prompt = czech ? "Vlož sem" : "Paste here";
-const shortcut = /Mac/.test(navigator.platform) ? "⌘ + V" : "Ctrl + V";
-const touch = matchMedia("(pointer: coarse)").matches;
-const instructions = touch ? (czech ? "Podrž a vlož" : "Hold to paste") : shortcut;
 
-if (czech) {
-  document.documentElement.lang = "cs";
-  document.querySelector("#hint").textContent = "Vložením ze schránky stáhneš soubor.";
+const id = chooseDesign(Array.from(document.querySelectorAll("template"), (t) => t.id.slice(1)));
+const art = button.querySelector(".art");
+art.append(document.getElementById("v" + id).content);
+for (const selector of ["i", "b"]) {
+  art.querySelectorAll(selector).forEach((layer, index) => layer.style.setProperty("--i", index));
 }
-label.textContent = prompt;
+document.body.className = "v" + id;
+
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+if (art.querySelector("[data-track]")) {
+  button.addEventListener("pointermove", (event) => {
+    if (!motion.matches || event.pointerType === "touch") return;
+    const bounds = button.getBoundingClientRect();
+    const position = (event.clientX - bounds.left) / bounds.width;
+    button.style.setProperty("--x", 2 * position - 1);
+  });
+  button.addEventListener("pointerleave", () => button.style.removeProperty("--x"));
+}
+
+const prompt = "Paste here";
+const shortcut = /Mac/.test(navigator.platform) ? "⌘ + V" : "Ctrl + V";
+if (shortcut.startsWith("⌘")) button.classList.add("mac");
+const touch = matchMedia("(pointer: coarse)").matches;
+const instructions = touch ? "Hold to paste" : shortcut;
 
 let resetTimer;
 let request = 0;
@@ -48,18 +63,18 @@ function save(blobs) {
   reset();
   if (blobs.length === 0) {
     button.dataset.state = "hint";
-    label.textContent = czech ? "Není co vložit" : "Nothing to paste";
+    label.textContent = "Nothing to paste";
     status.textContent = label.textContent;
     resetTimer = setTimeout(reset, 2200);
     return;
   }
   for (const blob of blobs) download(blob);
   button.dataset.state = "download";
-  status.textContent = czech ? "Stahování zahájeno" : "Download requested";
+  status.textContent = "Download requested";
   resetTimer = setTimeout(reset, 1350);
 }
 
-document.addEventListener("paste", event => {
+document.addEventListener("paste", (event) => {
   event.preventDefault();
   ++request;
   save(fromPaste(event.clipboardData));
@@ -81,9 +96,11 @@ button.addEventListener("click", async () => {
 });
 
 // Keep the system Paste menu available when programmatic reads are blocked.
-manual.addEventListener("beforeinput", event => event.preventDefault());
-manual.addEventListener("input", () => { manual.value = ""; });
+manual.addEventListener("beforeinput", (event) => event.preventDefault());
+manual.addEventListener("input", () => {
+  manual.value = "";
+});
 manual.addEventListener("blur", reset);
-manual.addEventListener("keydown", event => {
+manual.addEventListener("keydown", (event) => {
   if (event.key === "Escape") button.focus();
 });

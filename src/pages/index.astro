@@ -1,0 +1,36 @@
+---
+import "../styles/fonts.css";
+import "../styles/base.css";
+import "../styles/designs.css";
+import "../styles/interactive.css";
+import { designs } from "../designs.mjs";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Paste text, images and files to download them directly on your device." />
+    <link rel="icon" href={import.meta.env.BASE_URL + "icon.svg"} type="image/svg+xml" />
+    <title>Paste to Copy</title>
+    <script src="../app.js"></script>
+  </head>
+  <body>
+    <main>
+      <button id="paste" type="button" aria-labelledby="label" aria-describedby="hint">
+        <span class="art" aria-hidden="true"></span>
+        <span id="label">Paste here</span>
+        <svg class="done" aria-hidden="true" viewBox="0 0 64 64">
+          <path pathLength="1" d="M10 33L25 48L55 16" />
+        </svg>
+      </button>
+      <textarea id="manual" hidden inputmode="none" autocomplete="off" spellcheck="false"
+        aria-labelledby="label" aria-describedby="hint"></textarea>
+      <span id="hint" class="sr-only">Paste from the clipboard to download a file.</span>
+      <span id="status" role="status" class="sr-only"></span>
+    </main>
+    {designs.map(({ id, art }) => <template id={"v" + id} set:html={art} />)}
+  </body>
+</html>
