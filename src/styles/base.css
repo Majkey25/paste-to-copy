@@ -60,6 +60,14 @@ button {
 body:not([class]) main {
   display: none;
 }
+noscript {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  font: 500 18px/1.5 system-ui, sans-serif;
+}
 @media (hover: hover) and (pointer: fine) {
   button:hover {
     --over: 1;
