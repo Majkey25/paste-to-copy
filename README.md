@@ -29,3 +29,7 @@ Run `npm test` and `npm run build` to check the clipboard behavior, verify every
 The design catalog lives in [designs.mjs](src/designs.mjs). Keep the IDs stable when editing the [selection weights](src/rotation.mjs).
 
 The code and original artwork use the [MIT license](LICENSE). The locally served fonts have [separate licenses](public/licenses).
+
+## Contributing
+
+Anyone can contribute. See [Contributing](CONTRIBUTING.md) for the fork-and-PR process and how to check your change.
