@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filename, fromPaste, readClipboard } from "../src/clipboard.mjs";
+import { filename, fromPaste, readClipboard, readOnClick } from "../src/clipboard.mjs";
 
 function item(formats) {
   return {
@@ -36,6 +36,39 @@ test("an empty clipboard produces no file", async () => {
   assert.deepEqual(await readClipboard({ read: async () => [item({})] }), []);
   assert.deepEqual(await readClipboard({ readText: async () => "" }), []);
   assert.deepEqual(await readClipboard(undefined), []);
+});
+
+test("Android taps never request clipboard access without an existing grant", async () => {
+  const clipboard = { read: assert.fail, readText: assert.fail };
+  const userAgent = "Mozilla/5.0 (Linux; Android 10; K)";
+  assert.deepEqual(await readOnClick({ userAgent, clipboard }), []);
+  for (const state of ["prompt", "denied"]) {
+    const permissions = {
+      async query({ name }) {
+        assert.equal(name, "clipboard-read");
+        return { state };
+      },
+    };
+    assert.deepEqual(await readOnClick({ userAgent, permissions, clipboard }), []);
+    const userAgentData = { platform: "Android" };
+    assert.deepEqual(await readOnClick({ userAgentData, permissions, clipboard }), []);
+  }
+});
+
+test("Android with permission and desktop without a permission check keep one-click paste", async () => {
+  const clipboard = { readText: async () => "sample" };
+  const [android] = await readOnClick({
+    userAgentData: { platform: "Android" },
+    permissions: { query: async () => ({ state: "granted" }) },
+    clipboard,
+  });
+  const [desktop] = await readOnClick({
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    permissions: { query: assert.fail },
+    clipboard,
+  });
+  assert.equal(await android.text(), "sample");
+  assert.equal(await desktop.text(), "sample");
 });
 
 test("each item downloads once using the browser's media representation", async () => {

@@ -45,6 +45,16 @@ function priority(type) {
   return 2;
 }
 
+export async function readOnClick(browser) {
+  // Android can block the permission dialog when another app draws a bubble.
+  // Use native paste unless the browser already allows clipboard reads.
+  if (browser.userAgentData?.platform === "Android" || /\bAndroid\b/i.test(browser.userAgent)) {
+    const permission = await browser.permissions?.query({ name: "clipboard-read" });
+    if (permission?.state !== "granted") return [];
+  }
+  return readClipboard(browser.clipboard);
+}
+
 export async function readClipboard(clipboard) {
   if (!clipboard) return [];
   if (!clipboard.read) {

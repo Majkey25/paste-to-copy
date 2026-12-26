@@ -1,4 +1,4 @@
-import { filename, fromPaste, readClipboard } from "./clipboard.mjs";
+import { filename, fromPaste, readOnClick } from "./clipboard.mjs";
 import { chooseDesign } from "./rotation.mjs";
 
 const button = document.querySelector("#paste");
@@ -84,7 +84,7 @@ button.addEventListener("click", async () => {
   const current = ++request;
   let blobs;
   try {
-    blobs = await readClipboard(navigator.clipboard);
+    blobs = await readOnClick(navigator);
   } catch {
     // Permission denied or the Clipboard API is unavailable.
     blobs = [];

@@ -2,7 +2,7 @@
 
 [Open Paste to Copy](https://majkey25.github.io/paste-to-copy/) and paste to download a file on your device.
 
-Press **Ctrl+V** or **⌘V** anywhere on the page, or tap **Paste here**. If the browser blocks clipboard access, use the shortcut or press and hold the target and choose **Paste**.
+Press **Ctrl+V** or **⌘V** anywhere on the page, or tap **Paste here**. If you see **Hold to paste**, press and hold the target, then choose **Paste**. On Android, the page uses this menu unless it already has permission to read the clipboard.
 
 - Text and links download as UTF-8 `.txt` files. The app never opens pasted URLs.
 - Screenshots download in the format the browser supplies, usually PNG.
