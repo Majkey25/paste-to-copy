@@ -86,6 +86,27 @@ test("each item downloads once using the browser's media representation", async 
   assert.match(filename(blobs[1]), /\.mp4$/);
 });
 
+test("clipboard reads keep empty files but skip empty format placeholders", async () => {
+  const empty = new File([], "empty.png", { type: "image/png" });
+  const text = new Blob(["fallback"], { type: "text/plain" });
+  const result = await readClipboard({ read: async () => [
+    item({ "image/png": empty, "text/plain": text }),
+    item({ "image/png": new Blob([]), "text/plain": text }),
+  ] });
+  assert.equal(result.length, 2);
+  assert.equal(result[0], empty);
+  assert.equal(result[1], text);
+});
+
+test("media parameters with whitespace preserve both priority and filename", async () => {
+  const video = new Blob(["mp4"], { type: "video/mp4 ; codecs=avc1" });
+  const [blob] = await readClipboard({ read: async () => [
+    item({ "text/plain": new Blob(["caption"]), "video/mp4 ; codecs=avc1": video }),
+  ] });
+  assert.equal(blob, video);
+  assert.match(filename(blob), /\.mp4$/);
+});
+
 test("a failed format can fall back to another representation", async () => {
   const text = new Blob(["plain text"], { type: "text/plain" });
   const [blob] = await readClipboard({ read: async () => [
