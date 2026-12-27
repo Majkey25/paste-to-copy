@@ -10,7 +10,7 @@ const extensions = new Map([
 ]);
 
 function mime(type) {
-  return type.replace(/^web /, "").split(";")[0].toLowerCase();
+  return type.replace(/^web /, "").split(";")[0].trim().toLowerCase();
 }
 
 export function filename(blob, date = new Date()) {
@@ -68,7 +68,7 @@ export async function readClipboard(clipboard) {
     for (const type of types) {
       try {
         const blob = await item.getType(type);
-        if (!blob.size) continue;
+        if (!blob.size && !blob.name) continue;
         blobs.push(blob);
         break;
       } catch {
