@@ -1,4 +1,4 @@
-# Contributing to Paste to Copy
+# Contributing to Paste to Download
 
 Anyone can contribute code, tests, documentation and fixes. You do not need collaborator access.
 

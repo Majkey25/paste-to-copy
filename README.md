@@ -1,6 +1,6 @@
-# Paste to Copy
+# Paste to Download
 
-[Open Paste to Copy](https://majkey25.github.io/paste-to-copy/) and paste to download a file on your device.
+[Open Paste to Download](https://majkey25.github.io/paste-to-download/), then paste to save a file on your device.
 
 Press **Ctrl+V** or **⌘V** anywhere on the page, or tap **Paste here**. If you see **Hold to paste**, press and hold the target, then choose **Paste**. On Android, the page uses this menu unless it already has permission to read the clipboard.
 
@@ -22,7 +22,7 @@ The artwork reacts to a pointer, a press or a paste. It respects the system pref
 
 ## Development
 
-Use Node.js 26 and run `npm ci`, then `npm run dev`. Open the local URL with the path `/paste-to-copy/`.
+Use Node.js 26 and run `npm ci`, then `npm run dev`. Open the local URL with the path `/paste-to-download/`.
 
 Run `npm test` and `npm run build` to check the clipboard behavior, verify every selection weight and build the static site. Run `npm run preview` to serve the build locally. GitHub Actions publishes `dist/` to GitHub Pages when `main` changes.
 
